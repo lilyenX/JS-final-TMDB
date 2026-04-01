@@ -7,14 +7,14 @@ import {
   renderReleaseExtraOptions,
   renderGenreOptions,
   renderCountryOptions,
-} from "../render.js";
+} from "../tmdb-code/render.js";
 import {
   fetchFilmData,
   fetchGenres,
   fetchLanguages,
   fetchKeywords,
   fetchCountries,
-} from "./fetchData.js";
+} from "../tmdb-code/fetchData.js";
 // --SORTING OPTIONS--
 const sortOptions = {
   popularity_desc: "popularity.desc",
