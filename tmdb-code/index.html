@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>TMDB</title>
+  </head>
+  <body>
+    <!-- header -->
+    <header class="header-section">
+      <div class="content">
+        <div class="sub-media">
+          <button class="mobile-menu-btn" type="button" aria-label="Open menu">
+            <i class="fa fa-bars"></i>
+          </button>
+
+          <div class="nav-wrapper">
+            <a href="#" class="logo">
+              <img
+                src="../tmdb-code/images/tmbd.svg"
+                alt="TMDB"
+                id="tmdb-img"
+              />
+            </a>
+            <ul class="menu">
+              <li>Movies</li>
+              <li>TV Shows</li>
+              <li>People</li>
+              <li>Awards</li>
+              <li>More</li>
+            </ul>
+          </div>
+
+          <div class="flex">
+            <ul class="primary">
+              <li><i class="fa fa-plus"></i></li>
+              <li>EN</li>
+              <li>Login</li>
+              <li>Join TMDB</li>
+              <li><i class="fa fa-search"></i></li>
+            </ul>
+
+            <div class="mobile-actions" aria-label="Mobile actions">
+              <button
+                type="button"
+                class="mobile-icon-btn"
+                aria-label="Notifications"
+              >
+                <i class="fa fa-bell"></i>
+              </button>
+              <button
+                type="button"
+                class="mobile-profile-btn"
+                aria-label="Login"
+              >
+                Login
+              </button>
+              <button type="button" class="mobile-icon-btn" aria-label="Search">
+                <i class="fa fa-search"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-section">
+      <section class="discover-section">
+        <div class="discover-container">
+          <header class="discover-header">
+            <h2>Popular Movies</h2>
+          </header>
+
+          <div class="discover-shell">
+            <aside class="discover-sidebar">
+              <div class="control-panel sort-panel">
+                <button class="sort-toggle" id="sort-toggle" type="button">
+                  <span>Sort</span>
+                  <span class="sort-arrow"></span>
+                </button>
+
+                <div class="sort panel-body" id="sort-content">
+                  <h3>Sort Results By</h3>
+                  <div class="custom-select" id="sort-dropdown">
+                    <button
+                      type="button"
+                      class="custom-select-trigger"
+                      id="sort-trigger"
+                    >
+                      <span id="sort-selected">Popularity Descending</span>
+                      <span class="custom-select-arrow"></span>
+                    </button>
+
+                    <div class="custom-select-menu" id="sort-menu">
+                      <div class="sort-options-list" id="sort-options-list">
+                        <button
+                          type="button"
+                          class="custom-option active"
+                          data-value="popularity.desc"
+                        >
+                          Popularity Descending
+                        </button>
+                        <button
+                          type="button"
+                          class="custom-option"
+                          data-value="popularity.asc"
+                        >
+                          Popularity Ascending
+                        </button>
+                        <button
+                          type="button"
+                          class="custom-option"
+                          data-value="primary_release_date.desc"
+                        >
+                          Release Date Descending
+                        </button>
+                        <button
+                          type="button"
+                          class="custom-option"
+                          data-value="primary_release_date.asc"
+                        >
+                          Release Date Ascending
+                        </button>
+                        <button
+                          type="button"
+                          class="custom-option"
+                          data-value="vote_average.desc"
+                        >
+                          Rating Descending
+                        </button>
+                        <button
+                          type="button"
+                          class="custom-option"
+                          data-value="vote_average.asc"
+                        >
+                          Rating Ascending
+                        </button>
+                        <button
+                          type="button"
+                          class="custom-option"
+                          data-value="original_title.asc"
+                        >
+                          Title (A-Z)
+                        </button>
+                        <button
+                          type="button"
+                          class="custom-option"
+                          data-value="original_title.desc"
+                        >
+                          Title (Z-A)
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-panel filter-panel">
+                <div class="panel-heading">
+                  <button
+                    class="filter-toggle active"
+                    id="filter-toggle"
+                    type="button"
+                  >
+                    <h3>Filters</h3>
+                    <span class="filter-arrow"></span>
+                  </button>
+                </div>
+
+                <div
+                  class="panel-body filter-placeholder open"
+                  id="filter-content"
+                >
+                  <!-- show me -->
+                  <div class="show-me-section">
+                    <h4>Show Me</h4>
+                    <label class="radio-options">
+                      <input type="radio" name="show-me" checked />
+                      <span>Everything</span>
+                    </label>
+                    <label class="radio-options">
+                      <input type="radio" name="show-me" />
+                      <span>Movies I Haven't Seen</span>
+                    </label>
+                    <label class="radio-options">
+                      <input type="radio" name="show-me" />
+                      <span>Movies I Have Seen</span>
+                    </label>
+                  </div>
+
+                  <!-- Release dates -->
+                  <div class="release-dates-section">
+                    <h4>Release Dates</h4>
+
+                    <div class="release-options" id="release-options">
+                      <label class="release-check">
+                        <input
+                          type="checkbox"
+                          id="search-all-releases"
+                          checked
+                        />
+                        <span>Search all reeases?</span>
+                      </label>
+
+                      <div id="release-extra-options"></div>
+                    </div>
+
+                    <div class="date-row">
+                      <label for="release-date-from">from</label>
+                      <input type="date" id="release-date-from" />
+                    </div>
+
+                    <div class="date-row">
+                      <label for="release-date-to">to</label>
+                      <input type="date" id="release-date-to" />
+                    </div>
+                  </div>
+
+                  <!-- Genres -->
+                  <div class="genres-list">
+                    <h4>Genres</h4>
+                    <div id="genre-filter"></div>
+                  </div>
+
+                  <!-- certification -->
+                  <div class="certification">
+                    <h4>Certification</h4>
+                  </div>
+
+                  <!-- Languages -->
+                  <div class="language-section">
+                    <h4>Language <i class="fa fa-question-circle"></i></h4>
+                    <div class="custom-select" id="language-dropdown">
+                      <button
+                        type="button"
+                        class="custom-select-trigger"
+                        id="language-trigger"
+                      >
+                        <span id="language-selected">None Selected</span>
+                        <span class="custom-select-arrow"></span>
+                      </button>
+
+                      <div class="custom-select-menu" id="language-menu">
+                        <div class="language-search-wrap">
+                          <i class="fa fa-search"></i>
+                          <input
+                            type="text"
+                            id="language-search"
+                            class="language-search"
+                            placeholder="Filter"
+                          />
+                        </div>
+                        <button
+                          type="button"
+                          class="custom-option active"
+                          data-value=""
+                        >
+                          None Selected
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- User Score -->
+                  <div class="score-section user-score-section">
+                    <h4>User Score</h4>
+                    <div class="slider-ui score-slider-wrap">
+                      <div class="hidden-text-score"></div>
+
+                      <div class="slider-track-wrap score-range-inputs">
+                        <input
+                          type="range"
+                          min="0"
+                          max="100"
+                          step="10"
+                          value="0"
+                          id="user-score-min"
+                        />
+                        <input
+                          type="range"
+                          min="0"
+                          max="100"
+                          step="10"
+                          value="100"
+                          id="user-score-max"
+                        />
+                      </div>
+
+                      <div class="slider-ticks score-ticks">
+                        <div class="slider-mark">
+                          <i class="tick-big"></i><span>0</span>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-big"></i><span>5</span>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-big"></i><span>10</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Minimum User Votes -->
+                  <div class="score-section votes-section">
+                    <h4>Minimum User Votes</h4>
+                    <div class="slider-ui votes-slider-wrap">
+                      <div class="hidden-text-vote"></div>
+                      <div class="slider-track-wrap">
+                        <input
+                          type="range"
+                          min="0"
+                          max="500"
+                          step="50"
+                          id="votes-filter"
+                          value="0"
+                        />
+                      </div>
+
+                      <div class="slider-ticks votes-ticks">
+                        <div class="slider-mark">
+                          <i class="tick-big"></i><span>0</span>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-big"></i><span>100</span>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-big"></i><span>200</span>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-big"></i><span>300</span>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-big"></i><span>400</span>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="slider-mark">
+                          <i class="tick-big"></i><span>500</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Runtime -->
+                  <div class="score-section runtime-section">
+                    <h4>Runtime</h4>
+
+                    <div class="slider-ui runtime-slider-wrap">
+                      <div class="hidden-text-runtime"></div>
+                      <div class="runtime-range-inputs">
+                        <input
+                          type="range"
+                          min="0"
+                          max="405"
+                          step="15"
+                          value="0"
+                          id="runtime-min"
+                        />
+                        <input
+                          type="range"
+                          min="0"
+                          max="405"
+                          step="15"
+                          value="405"
+                          id="runtime-max"
+                        />
+                      </div>
+
+                      <div class="runtime-ticks">
+                        <div class="runtime-mark">
+                          <i class="tick-big"></i><span>0</span>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+
+                        <div class="runtime-mark">
+                          <i class="tick-big"></i><span>120</span>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+
+                        <div class="runtime-mark">
+                          <i class="tick-big"></i><span>240</span>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+
+                        <div class="runtime-mark">
+                          <i class="tick-big"></i><span>360</span>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                        <div class="runtime-mark">
+                          <i class="tick-small"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Keywords -->
+                  <div class="keywords-section">
+                    <h4>Keywords</h4>
+                    <div class="keywords-picker">
+                      <div class="selected-keywords"></div>
+                      <input
+                        type="text"
+                        id="keyword"
+                        placeholder="Filter by Keywords..."
+                      />
+                    </div>
+                    <div class="keyword-results"></div>
+                  </div>
+                </div>
+              </div>
+
+              <button id="search-btn">Search</button>
+            </aside>
+
+            <div class="discover-results">
+              <div class="film-section">
+                <section class="media-results">
+                  <div class="media-items">
+                    <div class="page-wrapper"></div>
+                    <button id="load-more">Load More</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="footer-section">
+      <nav class="footer-nav">
+        <div class="join">
+          <img src="../tmdb-code/images/footer.svg" alt="tmdb" />
+          <a href="#">JOIN THE COMMUNITY</a>
+        </div>
+        <div>
+          <h3>THE BASICS</h3>
+          <ul>
+            <li>About TMDB</li>
+            <li>Contact Us</li>
+            <li>API Documentation</li>
+            <li>API for Bussiness</li>
+            <li>System Status</li>
+          </ul>
+        </div>
+        <div>
+          <h3>GET INVOLVED</h3>
+          <ul>
+            <li>Contribution Bible</li>
+            <li>Add new Movie</li>
+            <li>Add new TVShow</li>
+          </ul>
+        </div>
+        <div>
+          <h3>COMMUNITY</h3>
+          <ul>
+            <li>Guidlines</li>
+            <li>Discussions</li>
+            <li>Leaderboard</li>
+            <li>Support Forums</li>
+          </ul>
+        </div>
+        <div>
+          <h3>LEGAL</h3>
+          <ul>
+            <li>Terms of Use</li>
+            <li>API Terms of Use</li>
+            <li>Privacy Policy</li>
+            <li>DMCA Policy</li>
+          </ul>
+        </div>
+      </nav>
+    </footer>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
